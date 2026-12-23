@@ -340,9 +340,46 @@
         .x-js .x-head.is-in h2 .x-w { opacity: 1; transform: none; filter: none; transition: opacity 700ms ease, transform 800ms cubic-bezier(.2,.8,.2,1), filter 700ms ease; transition-delay: calc(var(--i, 0) * 70ms); }
       }
       @media (prefers-reduced-motion: reduce) { .x-cursor, .x-cursor-dot { display: none; } .x-head h2 em { animation: none; } }
+
+      /* ---- round 2 ---- */
+      .x-intro { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--x-bg); transition: opacity 700ms ease, visibility 700ms; }
+      .x-intro.is-done { opacity: 0; visibility: hidden; }
+      .x-intro__name { font: var(--weight-medium) clamp(34px, 7vw, 84px)/1 var(--sans); letter-spacing: -0.03em; display: flex; gap: 0.02em; overflow: hidden; }
+      .x-intro__name span { display: inline-block; transform: translateY(110%); animation: x-up 700ms cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 45ms); }
+      .x-intro__name .x-g { background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--x-serif); font-style: italic; }
+      .x-intro__bar { position: absolute; bottom: 18%; width: min(240px, 50vw); height: 2px; background: rgb(245 245 247 / 0.1); overflow: hidden; border-radius: 2px; }
+      .x-intro__bar i { position: absolute; inset: 0; background: var(--x-grad); transform-origin: 0 50%; animation: x-load 1300ms ease forwards; }
+      @keyframes x-up { to { transform: none; } }
+      @keyframes x-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      .x-marquee { position: relative; overflow: hidden; padding: 18px 0; margin: 8px 0 24px; border-block: 1px solid var(--x-line); -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+      .x-marquee__track { display: flex; gap: 48px; width: max-content; animation: x-scroll 32s linear infinite; }
+      .x-marquee:hover .x-marquee__track { animation-play-state: paused; }
+      .x-marquee__track span { font: var(--weight-medium) clamp(18px, 2.2vw, 26px)/1 var(--sans); color: rgb(245 245 247 / 0.55); white-space: nowrap; display: inline-flex; align-items: center; gap: 48px; }
+      .x-marquee__track span::after { content: "✦"; color: var(--x-gold); font-size: 0.7em; }
+      @keyframes x-scroll { to { transform: translateX(-50%); } }
+      .x-proj, .x-book, .x-patent { isolation: isolate; }
+      .x-book { position: relative; }
+      .x-proj > .x-ring, .x-book > .x-ring, .x-patent > .x-ring { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity 350ms ease;
+        background: conic-gradient(from var(--x-angle), var(--x-saffron), var(--x-magenta), var(--x-teal), var(--x-gold), var(--x-saffron));
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: x-spin 4s linear infinite; }
+      .x-proj:hover > .x-ring, .x-book:hover > .x-ring, .x-patent:hover > .x-ring { opacity: 1; }
+      .x-book { transition: transform 350ms cubic-bezier(.2,.8,.2,1); }
+      .x-book:hover { transform: translateY(-6px); }
+      .x-book:hover .x-book__cover img { transform: scale(1.04) rotate(-1deg); }
+      .x-book__cover img { transition: transform 450ms cubic-bezier(.2,.8,.2,1); }
+      .x-top { position: fixed; right: 22px; bottom: 22px; z-index: 50; width: 52px; height: 52px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: rgb(7 10 20 / 0.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); color: var(--x-gold); opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity 300ms ease, transform 300ms ease; }
+      .x-top.is-on { opacity: 1; transform: none; pointer-events: auto; }
+      .x-top svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+      .x-top circle { fill: none; stroke-width: 2.5; }
+      .x-top .x-top__bg { stroke: rgb(245 245 247 / 0.12); }
+      .x-top .x-top__fg { stroke: var(--x-gold); stroke-linecap: round; stroke-dasharray: 151; stroke-dashoffset: 151; }
+      .x-top b { font-size: 20px; line-height: 1; position: relative; }
+      @media (prefers-reduced-motion: reduce) { .x-intro { display: none; } .x-marquee__track { animation: none; } .x-ring { animation: none !important; } }
     </style>
   </head>
   <body>
+    <div class="x-intro" aria-hidden="true"><div class="x-intro__name"><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">s</span><span style="--i:3">a</span><span style="--i:4">r</span><span style="--i:5">a</span><span style="--i:6">n</span><span style="--i:7">e</span><span style="--i:8">n</span><span style="--i:9">i</span><span style="--i:10">&nbsp;</span><span style="--i:11" class="x-g">I</span><span style="--i:12" class="x-g">s</span><span style="--i:13" class="x-g">h</span><span style="--i:14" class="x-g">a</span></div><div class="x-intro__bar"><i></i></div></div>
+    <script>(function(){var el=document.querySelector(".x-intro");if(!el)return;if(sessionStorage.getItem("x-intro")||matchMedia("(prefers-reduced-motion: reduce)").matches){el.remove();return;}sessionStorage.setItem("x-intro","1");setTimeout(function(){el.classList.add("is-done");setTimeout(function(){el.remove()},800)},1600);})();</script>
     <div class="x-bgfx" aria-hidden="true"><canvas id="x-particles"></canvas></div>
     <nav class="x-nav" aria-label="Sections">
       <a class="x-nav__logo" href="#top">K<span>I</span></a>
@@ -382,6 +419,7 @@
           <div class="x-stat"><span class="x-stat__fig">AWS</span><span class="x-stat__label">Certified Cloud Practitioner</span></div>
         </section>
 
+        <div class="x-marquee" aria-hidden="true"><div class="x-marquee__track"><span>Java</span><span>React</span><span>Node.js</span><span>FastAPI</span><span>PostgreSQL</span><span>AWS</span><span>Docker</span><span>REST APIs</span><span>Data Structures</span><span>Algorithms</span><span>3 Published Patents</span><span>AWS Solutions Architect</span><span>ServiceNow CIS</span><span>Java</span><span>React</span><span>Node.js</span><span>FastAPI</span><span>PostgreSQL</span><span>AWS</span><span>Docker</span><span>REST APIs</span><span>Data Structures</span><span>Algorithms</span><span>3 Published Patents</span><span>AWS Solutions Architect</span><span>ServiceNow CIS</span></div></div>
         <section class="x-sec" id="about" data-nav="About">
           <div class="x-head x-reveal">
             <p class="x-kicker"><b>01</b>About</p>
@@ -576,6 +614,15 @@
                 <h3>The Flower That Never Stopped Blooming</h3>
                 <p>A little poem picture book for Sakkubai.</p>
                 <p class="x-patent__no">ISBN <b>978-93-346-5122-5</b></p>
+                <span class="x-btn x-btn--sm">Read Book</span>
+              </div>
+            </a>
+            <a class="x-book x-reveal" href="Bhagavad_Gita_Comic_HD.pdf" target="_blank" rel="noopener" style="--d: 200ms">
+              <div class="x-book__cover"><img src="gita_hd_cover.jpg" alt="Cover of The Bhagavad Gita Comic" loading="lazy" /></div>
+              <div class="x-book__body">
+                <h3>The Bhagavad Gita Comic</h3>
+                <p>18 life-changing lessons through comics, with Krishna, Arjuna and a modern student.</p>
+                <p class="x-patent__no">ISBN <b>978-93-346-1876-1</b></p>
                 <span class="x-btn x-btn--sm">Read Book</span>
               </div>
             </a>
@@ -791,5 +838,16 @@
       }
     })();
     </script>
-  </body>
+  
+    <button class="x-top" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle class="x-top__bg" cx="26" cy="26" r="24"/><circle class="x-top__fg" cx="26" cy="26" r="24"/></svg><b>↑</b></button>
+    <script>
+    (function(){
+      document.querySelectorAll(".x-proj, .x-book, .x-patent").forEach(function(el){var r=document.createElement("span");r.className="x-ring";r.setAttribute("aria-hidden","true");el.appendChild(r);});
+      var b=document.querySelector(".x-top"),fg=b.querySelector(".x-top__fg");
+      function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?h.scrollTop/m:0;fg.style.strokeDashoffset=151*(1-p);b.classList.toggle("is-on",h.scrollTop>500);}
+      addEventListener("scroll",u,{passive:true});u();
+      b.addEventListener("click",function(){scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+    })();
+    </script>
+</body>
 </html>
