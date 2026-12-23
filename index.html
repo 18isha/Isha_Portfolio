@@ -198,6 +198,7 @@
       /* skills */
       .x-skills { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
       .x-skill { grid-column: span 2; position: relative; overflow: hidden; }
+      .x-skill:nth-child(4), .x-skill:nth-child(5) { grid-column: span 3; }
       .x-skill::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--c); opacity: 0.9; }
       .x-skill h3 { display: flex; align-items: center; gap: 10px; font: var(--type-heading); margin-bottom: 16px; }
       .x-skill h3::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 14px var(--c); }
@@ -408,10 +409,6 @@
             <div class="x-panel x-skill x-reveal" style="--c: var(--x-magenta); --d: 80ms">
               <h3>Concepts <span class="x-count">07</span></h3>
               <ul class="x-tags"><li>REST APIs</li><li>JWT Authentication</li><li>Data Structures</li><li>Algorithms</li><li>OOP</li><li>DBMS</li><li>Responsive Web Design</li></ul>
-            </div>
-            <div class="x-panel x-skill x-reveal" style="--c: var(--x-gold); --d: 160ms">
-              <h3>AI Tools <span class="x-count">02</span></h3>
-              <ul class="x-tags"><li>Prompt Engineering</li><li>AI-Assisted Full-Stack Development</li></ul>
             </div>
           </div>
         </section>
