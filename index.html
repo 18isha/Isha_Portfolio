@@ -359,7 +359,7 @@
       @keyframes x-scroll { to { transform: translateX(-50%); } }
       .x-proj, .x-book, .x-patent { isolation: isolate; }
       .x-book { position: relative; }
-      .x-proj > .x-ring, .x-book > .x-ring, .x-patent > .x-ring { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity 350ms ease;
+      .x-proj > .x-ring, .x-book > .x-ring, .x-patent > .x-ring, .xb-card > .x-ring { position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none; opacity: 0; transition: opacity 350ms ease;
         background: conic-gradient(from var(--x-angle), var(--x-saffron), var(--x-magenta), var(--x-teal), var(--x-gold), var(--x-saffron));
         -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: x-spin 4s linear infinite; }
       .x-proj:hover > .x-ring, .x-book:hover > .x-ring, .x-patent:hover > .x-ring { opacity: 1; }
@@ -375,7 +375,43 @@
       .x-top .x-top__fg { stroke: var(--x-gold); stroke-linecap: round; stroke-dasharray: 151; stroke-dashoffset: 151; }
       .x-top b { font-size: 20px; line-height: 1; position: relative; }
       @media (prefers-reduced-motion: reduce) { .x-intro { display: none; } .x-marquee__track { animation: none; } .x-ring { animation: none !important; } }
-    </style>
+    
+      /* books v2: 3D shelf */
+      .xb-stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; margin: 0 0 40px; border: 1px solid var(--x-line); border-radius: 18px; overflow: hidden; background: var(--x-line); }
+      .xb-stats > div { background: rgb(13 19 48 / 0.7); padding: 18px 22px; display: flex; flex-direction: column; gap: 4px; }
+      .xb-stats b { font: 400 34px/1 var(--x-serif); background: var(--x-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .xb-stats span { font: 400 12px/1.3 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); }
+      .xb-shelf { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 22px; }
+      .xb-card { position: relative; display: flex; flex-direction: column; text-decoration: none; color: inherit; border-radius: 22px; border: 1px solid var(--x-line); background: linear-gradient(180deg, rgb(18 24 52 / 0.75), rgb(10 14 32 / 0.85)); overflow: hidden; transition: transform 400ms cubic-bezier(.2,.8,.2,1), border-color 300ms, box-shadow 400ms; }
+      .xb-card:hover { transform: translateY(-8px); border-color: rgb(244 198 79 / 0.45); box-shadow: 0 30px 80px rgb(226 64 143 / 0.18), 0 0 0 1px rgb(244 198 79 / 0.15) inset; }
+      .xb-stage { position: relative; height: 300px; display: grid; place-items: center; perspective: 1200px; background: radial-gradient(60% 55% at 50% 45%, rgb(244 198 79 / 0.14), transparent 70%), linear-gradient(180deg, #0b1024, #070a14); border-bottom: 1px solid var(--x-line); }
+      .xb-stage::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: 26px; height: 2px; border-radius: 2px; background: var(--x-grad); opacity: 0.5; }
+      .xb-book { position: relative; height: 220px; aspect-ratio: 2 / 3; transform-style: preserve-3d; transform: rotateY(-24deg) rotateX(4deg); transition: transform 600ms cubic-bezier(.2,.8,.2,1); }
+      .xb-card:hover .xb-book { transform: rotateY(-6deg) rotateX(0deg) translateY(-6px) scale(1.04); }
+      .xb-front { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 2px 6px 6px 2px; transform: translateZ(10px); box-shadow: inset 4px 0 8px rgb(0 0 0 / 0.3); }
+      .xb-spine { position: absolute; top: 0; left: 0; width: 20px; height: 100%; background: linear-gradient(90deg, #3a1a10, #7a3a1a 60%, #2a120a); transform: rotateY(-90deg) translateZ(0) translateX(-10px); transform-origin: left center; }
+      .xb-pages { position: absolute; top: 3px; right: 0; width: 18px; height: calc(100% - 6px); background: repeating-linear-gradient(90deg, #f3ead6 0 1px, #d9ceb4 1px 2px); transform: rotateY(90deg) translateZ(-1px) translateX(9px); transform-origin: right center; }
+      .xb-shadow { position: absolute; bottom: 22px; left: 50%; width: 46%; height: 18px; transform: translateX(-46%); background: radial-gradient(closest-side, rgb(0 0 0 / 0.65), transparent); filter: blur(4px); transition: width 600ms; }
+      .xb-card:hover .xb-shadow { width: 40%; }
+      .xb-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+      .xb-meta { display: flex; align-items: center; gap: 10px; }
+      .xb-no { font: 400 12px/1 var(--x-mono); color: var(--x-gold); }
+      .xb-tag { font: 400 11px/1 var(--x-mono); letter-spacing: 0.08em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid rgb(244 198 79 / 0.3); color: var(--x-gold); background: rgb(244 198 79 / 0.06); }
+      .xb-body h3 { font: 400 25px/1.1 var(--x-serif); letter-spacing: -0.01em; }
+      .xb-desc { color: var(--text-secondary); font-size: 14.5px; line-height: 1.5; }
+      .xb-foot { margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--x-line); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+      .xb-isbn { font: 400 12px/1.2 var(--x-mono); color: var(--text-primary); display: flex; flex-direction: column; gap: 3px; }
+      .xb-isbn small { font-size: 10px; letter-spacing: 0.14em; color: var(--text-secondary); }
+      .xb-read { font: 500 13px/1 var(--sans); padding: 10px 14px; border-radius: 999px; color: var(--x-bg); background: var(--x-gold); transition: background 300ms, transform 300ms; white-space: nowrap; }
+      .xb-read span { display: inline-block; transition: transform 300ms; }
+      .xb-card:hover .xb-read { background: #ffd56b; }
+      .xb-card:hover .xb-read span { transform: translateX(4px); }
+      .xb-card { isolation: isolate; }
+      .xb-card:hover > .x-ring { opacity: 1; }
+      @media (max-width: 1100px) { .xb-shelf { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+      @media (max-width: 620px) { .xb-shelf { grid-template-columns: 1fr; } .xb-stats b { font-size: 26px; } .xb-stats > div { padding: 14px; } }
+      @media (prefers-reduced-motion: reduce) { .xb-book, .xb-card { transition: none; } }
+</style>
   </head>
   <body>
     <div class="x-intro" aria-hidden="true"><div class="x-intro__name"><span style="--i:0">K</span><span style="--i:1">a</span><span style="--i:2">s</span><span style="--i:3">a</span><span style="--i:4">r</span><span style="--i:5">a</span><span style="--i:6">n</span><span style="--i:7">e</span><span style="--i:8">n</span><span style="--i:9">i</span><span style="--i:10">&nbsp;</span><span style="--i:11" class="x-g">I</span><span style="--i:12" class="x-g">s</span><span style="--i:13" class="x-g">h</span><span style="--i:14" class="x-g">a</span></div><div class="x-intro__bar"><i></i></div></div>
@@ -596,34 +632,88 @@
           <div class="x-head x-reveal">
             <p class="x-kicker"><b>06</b>Books</p>
             <h2>Published <em>books.</em></h2>
-            <p>Books I wrote and created, each with its own ISBN.</p>
+            <p>Books I wrote and illustrated, each registered with its own ISBN.</p>
           </div>
-          <div class="x-books">
-            <a class="x-book x-reveal" href="Wings_Of_Fire.pdf" target="_blank" rel="noopener">
-              <div class="x-book__cover"><img src="wof_cover.jpg" alt="Cover of Wings of Fire: A Biography Comic" loading="lazy" /></div>
-              <div class="x-book__body">
+          <div class="xb-stats x-reveal">
+            <div><b>4</b><span>Books published</span></div>
+            <div><b>4</b><span>ISBNs registered</span></div>
+            <div><b>Author</b><span>&amp; illustrator</span></div>
+          </div>
+          <div class="xb-shelf">
+            <a class="xb-card x-reveal" href="Wings_Of_Fire.pdf" target="_blank" rel="noopener" style="--d: 0ms">
+              <div class="xb-stage">
+                <div class="xb-book">
+                  <img class="xb-front" src="wof_cover.jpg" alt="Cover of Wings of Fire" loading="lazy" />
+                  <span class="xb-spine" aria-hidden="true"></span>
+                  <span class="xb-pages" aria-hidden="true"></span>
+                </div>
+                <span class="xb-shadow" aria-hidden="true"></span>
+              </div>
+              <div class="xb-body">
+                <p class="xb-meta"><span class="xb-no">01</span><span class="xb-tag">Biography Comic</span></p>
                 <h3>Wings of Fire</h3>
-                <p>A biography comic on Dr. APJ Abdul Kalam, for students and families.</p>
-                <p class="x-patent__no">ISBN <b>978-93-346-3879-0</b></p>
-                <span class="x-btn x-btn--sm">Read Book</span>
+                <p class="xb-desc">A biography comic on Dr. APJ Abdul Kalam, for students and families.</p>
+                <div class="xb-foot">
+                  <span class="xb-isbn"><small>ISBN</small>978-93-346-3879-0</span>
+                  <span class="xb-read">Read Book <span aria-hidden="true">&rarr;</span></span>
+                </div>
               </div>
             </a>
-            <a class="x-book x-reveal" href="The_Flower_That_Never_Stopped_Blooming.pdf" target="_blank" rel="noopener" style="--d: 100ms">
-              <div class="x-book__cover"><img src="flower_cover.jpg" alt="Cover of The Flower That Never Stopped Blooming" loading="lazy" /></div>
-              <div class="x-book__body">
+            <a class="xb-card x-reveal" href="The_Flower_That_Never_Stopped_Blooming.pdf" target="_blank" rel="noopener" style="--d: 100ms">
+              <div class="xb-stage">
+                <div class="xb-book">
+                  <img class="xb-front" src="flower_cover.jpg" alt="Cover of The Flower That Never Stopped Blooming" loading="lazy" />
+                  <span class="xb-spine" aria-hidden="true"></span>
+                  <span class="xb-pages" aria-hidden="true"></span>
+                </div>
+                <span class="xb-shadow" aria-hidden="true"></span>
+              </div>
+              <div class="xb-body">
+                <p class="xb-meta"><span class="xb-no">02</span><span class="xb-tag">Poem Picture Book</span></p>
                 <h3>The Flower That Never Stopped Blooming</h3>
-                <p>A little poem picture book for Sakkubai.</p>
-                <p class="x-patent__no">ISBN <b>978-93-346-5122-5</b></p>
-                <span class="x-btn x-btn--sm">Read Book</span>
+                <p class="xb-desc">A little poem picture book for Sakkubai.</p>
+                <div class="xb-foot">
+                  <span class="xb-isbn"><small>ISBN</small>978-93-346-5122-5</span>
+                  <span class="xb-read">Read Book <span aria-hidden="true">&rarr;</span></span>
+                </div>
               </div>
             </a>
-            <a class="x-book x-reveal" href="Bhagavad_Gita_Comic.pdf" target="_blank" rel="noopener" style="--d: 200ms">
-              <div class="x-book__cover"><img src="gita_hd_cover.jpg" alt="Cover of The Bhagavad Gita Comic" loading="lazy" /></div>
-              <div class="x-book__body">
+            <a class="xb-card x-reveal" href="Bhagavad_Gita_Comic.pdf" target="_blank" rel="noopener" style="--d: 200ms">
+              <div class="xb-stage">
+                <div class="xb-book">
+                  <img class="xb-front" src="gita_hd_cover.jpg" alt="Cover of The Bhagavad Gita Comic" loading="lazy" />
+                  <span class="xb-spine" aria-hidden="true"></span>
+                  <span class="xb-pages" aria-hidden="true"></span>
+                </div>
+                <span class="xb-shadow" aria-hidden="true"></span>
+              </div>
+              <div class="xb-body">
+                <p class="xb-meta"><span class="xb-no">03</span><span class="xb-tag">Spiritual Comic</span></p>
                 <h3>The Bhagavad Gita Comic</h3>
-                <p>18 life-changing lessons through comics, with Krishna, Arjuna and a modern student.</p>
-                <p class="x-patent__no">ISBN <b>978-93-346-1876-1</b></p>
-                <span class="x-btn x-btn--sm">Read Book</span>
+                <p class="xb-desc">18 life-changing lessons through comics, with Krishna, Arjuna and a modern student.</p>
+                <div class="xb-foot">
+                  <span class="xb-isbn"><small>ISBN</small>978-93-346-1876-1</span>
+                  <span class="xb-read">Read Book <span aria-hidden="true">&rarr;</span></span>
+                </div>
+              </div>
+            </a>
+            <a class="xb-card x-reveal" href="Mahabharata_Comic.pdf" target="_blank" rel="noopener" style="--d: 300ms">
+              <div class="xb-stage">
+                <div class="xb-book">
+                  <img class="xb-front" src="mahabharata_cover.jpg" alt="Cover of Mahabharata: The Great Story of Dharma" loading="lazy" />
+                  <span class="xb-spine" aria-hidden="true"></span>
+                  <span class="xb-pages" aria-hidden="true"></span>
+                </div>
+                <span class="xb-shadow" aria-hidden="true"></span>
+              </div>
+              <div class="xb-body">
+                <p class="xb-meta"><span class="xb-no">04</span><span class="xb-tag">Epic Comic</span></p>
+                <h3>Mahabharata: The Great Story of Dharma</h3>
+                <p class="xb-desc">The Pandavas and Kauravas, from Hastinapura to Kurukshetra, told as a comic for students and families.</p>
+                <div class="xb-foot">
+                  <span class="xb-isbn"><small>ISBN</small>978-93-346-6315-0</span>
+                  <span class="xb-read">Read Book <span aria-hidden="true">&rarr;</span></span>
+                </div>
               </div>
             </a>
           </div>
@@ -842,7 +932,7 @@
     <button class="x-top" type="button" aria-label="Back to top"><svg viewBox="0 0 52 52"><circle class="x-top__bg" cx="26" cy="26" r="24"/><circle class="x-top__fg" cx="26" cy="26" r="24"/></svg><b>↑</b></button>
     <script>
     (function(){
-      document.querySelectorAll(".x-proj, .x-book, .x-patent").forEach(function(el){var r=document.createElement("span");r.className="x-ring";r.setAttribute("aria-hidden","true");el.appendChild(r);});
+      document.querySelectorAll(".x-proj, .x-book, .x-patent, .xb-card").forEach(function(el){var r=document.createElement("span");r.className="x-ring";r.setAttribute("aria-hidden","true");el.appendChild(r);});
       var b=document.querySelector(".x-top"),fg=b.querySelector(".x-top__fg");
       function u(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight,p=m>0?h.scrollTop/m:0;fg.style.strokeDashoffset=151*(1-p);b.classList.toggle("is-on",h.scrollTop>500);}
       addEventListener("scroll",u,{passive:true});u();
